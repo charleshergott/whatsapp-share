@@ -1,0 +1,17 @@
+<div class="container">
+  <h1>Share URL to WhatsApp</h1>
+  <input type="text" [(ngModel)]="url" placeholder="Enter or paste URL here" class="url-input">
+  <button (click)="shareToWhatsApp()">Share to WhatsApp</button>
+
+  <div *ngIf="_pwaInstaller.canInstallState | async" class="header__install">
+    <app-button text="" color="danger" (onClick)="installApp()" id="notifications">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+        <path fill="currentColor"
+          d="M2 2h9v9H2zm2 2v5h5V4zm13.5 0a2.5 2.5 0 1 0 0 5a2.5 2.5 0 0 0 0-5M13 6.5a4.5 4.5 0 1 1 9 0a4.5 4.5 0 0 1-9 0M2 13h9v9H2zm2 2v5h5v-5zm9-2h9v9h-9zm2 2v5h5v-5z" />
+      </svg>
+    </app-button>
+    <span class="install-label">Install App</span>
+  </div>
+
+  <pwa-install hidden></pwa-install>
+</div>
